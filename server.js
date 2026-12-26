@@ -12,7 +12,7 @@ app.use(express.json({ limit: "20kb" }));
 const PORT = Number(process.env.PORT || 3000);
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
 const SESSION_SECRET = process.env.SESSION_SECRET;
-const DATA_FILE = path.resolve(process.env.DATA_FILE || "./data/state.json");
+const DATA_FILE = process.env.VERCEL ? "/tmp/state.json" : path.resolve(process.env.DATA_FILE || "./data/state.json");
 const COOKIE_NAME = "nycr_admin";
 const NAMES = [
   "Badrinath", "Diya", "Lahari", "Neeta", "Prathibha", "Raghavendra",

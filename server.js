@@ -19,9 +19,8 @@ const NAMES = [
   "Narasimha", "Nirmala", "Satyanarayana", "Sumitramma", "Venkatesh"
 ];
 const COLOURS = ["RED", "BLUE", "GREEN", "YELLOW"];
-// Eleven adults: three each in RED, BLUE and GREEN; two join the kids in YELLOW.
+// All 11 adults are randomly distributed across four teams.
 const TEAM_SIZES = { RED: 3, BLUE: 3, GREEN: 3, YELLOW: 2 };
-const KIDS = ["Aryan", "Nani", "Sharanya"];
 const sessions = new Map();
 
 if (!ADMIN_PASSWORD || !SESSION_SECRET) {
@@ -112,7 +111,6 @@ function publicSummary() {
     remainingCount: NAMES.length - Object.keys(state.revealed).length,
     teamCounts: teamCounts(),
     complete: Object.keys(state.revealed).length === NAMES.length,
-    kids: KIDS.map(name => ({ name, colour: "YELLOW" }))
   };
 }
 
@@ -162,7 +160,7 @@ app.post("/api/admin/logout", requireAdmin, (req, res) => {
 app.get("/api/admin/state", requireAdmin, (_req, res) => {
   const teams = Object.fromEntries(COLOURS.map(c => [c, NAMES.filter(n => state.revealed[n] === c)]));
   res.json({
-    teams: { ...teams, YELLOW: [...KIDS, ...teams.YELLOW] }, kids: KIDS, assigned: Object.keys(state.revealed).length,
+    teams, assigned: Object.keys(state.revealed).length,
     remaining: NAMES.length - Object.keys(state.revealed).length,
     total: NAMES.length, teamSizes: TEAM_SIZES, updatedAt: state.updatedAt,
     complete: Object.keys(state.revealed).length === NAMES.length

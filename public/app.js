@@ -111,9 +111,19 @@ async function loadDashboard() {
       if (!data.teams[colour].length) { const li=document.createElement("li"); li.className="empty"; li.textContent="Waiting for the first spin…"; list.append(li); }
       data.teams[colour].forEach(name => { const li=document.createElement("li"); li.textContent=name; list.append(li); });
     }
-    $("yellowCount").textContent=`${data.teams.YELLOW.length} members`;
+    $("yellowCount").textContent=`${data.teams.YELLOW.length}/${data.teamSizes.YELLOW} members`;
     $("yellowList").innerHTML="";
-    data.teams.YELLOW.forEach(name => { const li=document.createElement("li"); li.textContent=name; $("yellowList").append(li); });
+    if (!data.teams.YELLOW.length) {
+      const li=document.createElement("li");
+      li.className="empty";
+      li.textContent="Waiting for the first spin…";
+      $("yellowList").append(li);
+    }
+    data.teams.YELLOW.forEach(name => {
+      const li=document.createElement("li");
+      li.textContent=name;
+      $("yellowList").append(li);
+    });
     $("updatedAt").textContent=`Last updated: ${new Date(data.updatedAt).toLocaleString()}`;
   } catch(err) { if (err.status===401) show("adminLogin"); else alert(err.message); }
 }

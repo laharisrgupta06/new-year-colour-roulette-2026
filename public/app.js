@@ -1,9 +1,13 @@
 const $ = (id) => document.getElementById(id);
-const names = ["Badrinath","Diya","Lahari","Neeta","Prathibha","Raghavendra","Ramdev","Ramya","Ravi","Santosh","Swathi","Vyshnavi"];
+const names = ["Bhagyalakshmi","Geeta","Gopal","Jayanthi","Lakshmi","Malathi","Narasimha","Nirmala","Satyanarayana","Sumitramma","Venkatesh"];
 const colourMeta = {
-  RED: { emoji:"❤️", cls:"red", angle:330 },
-  BLUE: { emoji:"💙", cls:"blue", angle:210 },
-  GREEN: { emoji:"💚", cls:"green", angle:90 }
+  // The unrotated wheel has RED at the top, BLUE at the right,
+  // GREEN at the bottom and YELLOW at the left. These are the
+  // clockwise rotations required to bring each sector to the top pointer.
+  RED: { emoji:"❤️", cls:"red", angle:0 },
+  BLUE: { emoji:"💙", cls:"blue", angle:270 },
+  GREEN: { emoji:"💚", cls:"green", angle:180 },
+  YELLOW: { emoji:"💛", cls:"yellow", angle:90 }
 };
 let selectedName = "";
 let spinning = false;
@@ -42,6 +46,7 @@ $("revealBtn").addEventListener("click", async () => {
     $("wheelGreeting").textContent=`A little suspense for ${selectedName}…`;
     $("result").innerHTML=""; $("spinBtn").classList.remove("hidden"); $("spinBtn").disabled=false;
     $("wheelHint").textContent="The wheel knows your team. Let's see!";
+    currentRotation=0;
     $("wheel").style.transition="none"; $("wheel").style.transform="rotate(0deg)";
     void $("wheel").offsetWidth; $("wheel").style.transition="";
     show("wheelView");
@@ -49,6 +54,7 @@ $("revealBtn").addEventListener("click", async () => {
 });
 function displayExisting(colour) {
   const meta=colourMeta[colour];
+  currentRotation=meta.angle;
   $("wheel").style.transition="none"; $("wheel").style.transform=`rotate(${meta.angle}deg)`;
   $("spinBtn").classList.add("hidden");
   $("wheelHint").textContent="Your colour is already locked in.";
@@ -100,13 +106,12 @@ async function loadDashboard() {
     $("statusStat").textContent=data.complete?"Complete! 🎉":"In progress";
     for (const colour of ["RED","BLUE","GREEN"]) {
       const key=colour.toLowerCase(), list=$(key+"List");
-      $(key+"Count").textContent=`${data.teams[colour].length}/4 members`;
+      $(key+"Count").textContent=`${data.teams[colour].length}/${data.teamSizes[colour]} members`;
       list.innerHTML="";
       if (!data.teams[colour].length) { const li=document.createElement("li"); li.className="empty"; li.textContent="Waiting for the first spin…"; list.append(li); }
       data.teams[colour].forEach(name => { const li=document.createElement("li"); li.textContent=name; list.append(li); });
     }
-    // The kids have a fixed team and are not part of the 12-person wheel draw.
-    $("yellowCount").textContent=`${data.teams.YELLOW.length}/3 members · already assigned`;
+    $("yellowCount").textContent=`${data.teams.YELLOW.length} members`;
     $("yellowList").innerHTML="";
     data.teams.YELLOW.forEach(name => { const li=document.createElement("li"); li.textContent=name; $("yellowList").append(li); });
     $("updatedAt").textContent=`Last updated: ${new Date(data.updatedAt).toLocaleString()}`;
@@ -114,7 +119,7 @@ async function loadDashboard() {
 }
 $("logoutBtn").addEventListener("click", async () => { try { await api("/api/admin/logout",{method:"POST"}); } catch(_) {} show("adminLogin"); });
 $("resetBtn").addEventListener("click", async () => {
-  const confirmed=window.confirm("Reset all 12 assignments? Everyone will be able to spin again, and a fresh random allocation will be created.");
+  const confirmed=window.confirm("Reset all 11 adult assignments? Everyone will be able to spin again, and a fresh random allocation across all four colours will be created.");
   if (!confirmed) return;
   try { await api("/api/admin/reset",{method:"POST"}); await loadDashboard(); alert("All assignments have been reset. A fresh draw is ready!"); }
   catch(err) { alert(err.message); }

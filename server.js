@@ -15,10 +15,12 @@ const SESSION_SECRET = process.env.SESSION_SECRET;
 const DATA_FILE = process.env.VERCEL ? "/tmp/state.json" : path.resolve(process.env.DATA_FILE || "./data/state.json");
 const COOKIE_NAME = "nycr_admin";
 const NAMES = [
-  "Badrinath", "Diya", "Lahari", "Neeta", "Prathibha", "Raghavendra",
-  "Ramdev", "Ramya", "Ravi", "Santosh", "Swathi", "Vyshnavi"
+  "Bhagyalakshmi", "Geeta", "Gopal", "Jayanthi", "Lakshmi", "Malathi",
+  "Narasimha", "Nirmala", "Satyanarayana", "Sumitramma", "Venkatesh"
 ];
-const COLOURS = ["RED", "BLUE", "GREEN"];
+const COLOURS = ["RED", "BLUE", "GREEN", "YELLOW"];
+// Eleven adults: three each in RED, BLUE and GREEN; two join the kids in YELLOW.
+const TEAM_SIZES = { RED: 3, BLUE: 3, GREEN: 3, YELLOW: 2 };
 const KIDS = ["Aryan", "Nani", "Sharanya"];
 const sessions = new Map();
 
@@ -37,21 +39,12 @@ function shuffle(items) {
 }
 
 function freshState() {
-  // Lahari and Santosh are paired into the same RED or BLUE team first.
-  // The remaining ten people fill the exact remaining slots at random.
-  const pairedColour = crypto.randomInt(2) === 0 ? "RED" : "BLUE";
-  const slots = [
-    ...Array(4).fill("RED"),
-    ...Array(4).fill("BLUE"),
-    ...Array(4).fill("GREEN")
-  ];
-  slots.splice(slots.indexOf(pairedColour), 1);
-  slots.splice(slots.indexOf(pairedColour), 1);
-
-  const allocation = { Lahari: pairedColour, Santosh: pairedColour };
-  const remainingNames = shuffle(NAMES.filter(n => n !== "Lahari" && n !== "Santosh"));
-  const remainingSlots = shuffle(slots);
-  remainingNames.forEach((name, i) => { allocation[name] = remainingSlots[i]; });
+  // Randomly distribute all 11 adults across four colours: 3 RED, 3 BLUE, 3 GREEN and 2 YELLOW.
+  const slots = COLOURS.flatMap(colour => Array(TEAM_SIZES[colour]).fill(colour));
+  const allocation = {};
+  const shuffledNames = shuffle(NAMES);
+  const shuffledSlots = shuffle(slots);
+  shuffledNames.forEach((name, i) => { allocation[name] = shuffledSlots[i]; });
   return { allocation, revealed: {}, updatedAt: new Date().toISOString() };
 }
 
@@ -66,21 +59,22 @@ function saveState() {
 }
 function validState(value) {
   if (!value || !value.allocation || !value.revealed) return false;
+  if (Object.keys(value.allocation).length !== NAMES.length) return false;
   if (!NAMES.every(n => COLOURS.includes(value.allocation[n]))) return false;
+  if (!Object.entries(value.revealed).every(([name, colour]) =>
+    NAMES.includes(name) && value.allocation[name] === colour)) return false;
   const counts = Object.fromEntries(COLOURS.map(c => [c, NAMES.filter(n => value.allocation[n] === c).length]));
-  return counts.RED === 4 && counts.BLUE === 4 && counts.GREEN === 4 &&
-    value.allocation.Lahari !== "GREEN" &&
-    value.allocation.Santosh === value.allocation.Lahari;
+  return COLOURS.every(colour => counts[colour] === TEAM_SIZES[colour]);
 }
 let state;
 try {
   const loaded = JSON.parse(fs.readFileSync(DATA_FILE, "utf8"));
-  state = validState(loaded) ? loaded : freshState();
+  if (validState(loaded)) state = loaded;
+  else { state = freshState(); saveState(); }
 } catch (_) {
   state = freshState();
   saveState();
 }
-if (!validState(state)) { state = freshState(); saveState(); }
 
 function safeEqual(a, b) {
   const aa = Buffer.from(String(a));
@@ -142,7 +136,7 @@ app.post("/api/spin", (req, res) => {
   }
   const colour = state.allocation[name];
   const counts = teamCounts();
-  if (counts[colour] >= 4) return res.status(409).json({ error: "That team is full. Please contact the admin." });
+  if (counts[colour] >= TEAM_SIZES[colour]) return res.status(409).json({ error: "That team is full. Please contact the admin." });
   state.revealed[name] = colour;
   state.updatedAt = new Date().toISOString();
   saveState();
@@ -168,9 +162,9 @@ app.post("/api/admin/logout", requireAdmin, (req, res) => {
 app.get("/api/admin/state", requireAdmin, (_req, res) => {
   const teams = Object.fromEntries(COLOURS.map(c => [c, NAMES.filter(n => state.revealed[n] === c)]));
   res.json({
-    teams: { ...teams, YELLOW: KIDS }, kids: KIDS, assigned: Object.keys(state.revealed).length,
+    teams: { ...teams, YELLOW: [...KIDS, ...teams.YELLOW] }, kids: KIDS, assigned: Object.keys(state.revealed).length,
     remaining: NAMES.length - Object.keys(state.revealed).length,
-    total: NAMES.length, updatedAt: state.updatedAt,
+    total: NAMES.length, teamSizes: TEAM_SIZES, updatedAt: state.updatedAt,
     complete: Object.keys(state.revealed).length === NAMES.length
   });
 });

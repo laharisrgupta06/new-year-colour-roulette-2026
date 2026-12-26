@@ -1,0 +1,21 @@
+{
+  "allocation": {
+    "Geeta": "GREEN",
+    "Satyanarayana": "GREEN",
+    "Bhagyalakshmi": "YELLOW",
+    "Narasimha": "RED",
+    "Nirmala": "BLUE",
+    "Jayanthi": "BLUE",
+    "Malathi": "RED",
+    "Venkatesh": "BLUE",
+    "Gopal": "RED",
+    "Lakshmi": "YELLOW",
+    "Sumitramma": "GREEN"
+  },
+  "revealed": {
+    "Geeta": "GREEN",
+    "Lakshmi": "YELLOW",
+    "Jayanthi": "BLUE"
+  },
+  "updatedAt": "2026-12-26T16:39:42.327Z"
+}

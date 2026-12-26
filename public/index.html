@@ -17,12 +17,11 @@
       <div class="hero-card">
         <div class="eyebrow"><span></span> A LITTLE NEW YEAR SURPRISE <span></span></div>
         <div class="hero-art"><span class="art-star">✦</span><span class="art-bow">🎀</span><span class="art-confetti">✧</span><div class="mini-wheel"><i></i><i></i><i></i><b>✦</b></div></div>
-        <p class="overline">12 people · 3 colours · 1 big reveal</p>
+        <p class="overline">11 adults · 4 colours · 1 big reveal</p>
         <h1>New year,<br><em>new surprises.</em></h1>
         <p class="hero-copy">A tiny spin, a mystery colour, and a team to call your own. Ready to find out where you belong?</p>
-        <div class="kids-note"><span>💛</span><div><strong>The little ones are already sorted!</strong><br>Aryan, Nani &amp; Sharanya are Team Yellow.</div></div>
         <button class="button primary" id="startBtn">Let's get you sorted <span>→</span></button>
-        <div class="colour-dots"><span class="red"></span><span class="blue"></span><span class="green"></span></div>
+        <div class="colour-dots"><span class="red"></span><span class="blue"></span><span class="green"></span><span class="yellow"></span></div>
       </div>
       <p class="tiny-note">Made with a little extra love for the family ✨</p>
     </section>
@@ -32,7 +31,6 @@
         <div class="step-label">01 / YOUR TURN</div><div class="icon-bubble">💌</div>
         <h2>First things first…<br><em>who are you?</em></h2>
         <p class="muted">Pick your name from the list. Your colour is waiting!</p>
-        <div class="kids-note compact"><span>💛</span><div><strong>Kids team:</strong> Aryan, Nani &amp; Sharanya are already assigned to Team Yellow!</div></div>
         <label class="field-label" for="nameSelect">I am…</label>
         <select id="nameSelect"><option value="">Choose your name</option></select>
         <div id="nameMessage" class="message-slot" aria-live="polite"> </div>
@@ -45,11 +43,10 @@
       <div class="panel wheel-panel">
         <div class="step-label">02 / THE BIG REVEAL</div>
         <p class="muted small" id="wheelGreeting">Take a breath… this is your moment!</p>
-        <div class="kids-note compact wheel-kids"><span>💛</span><div><strong>Already on Team Yellow:</strong> Aryan, Nani &amp; Sharanya ✨</div></div>
         <h2>Give it a <em>spin!</em></h2>
         <div class="wheel-wrap">
           <div class="pointer"></div>
-          <div class="wheel" id="wheel"><span class="wheel-label label-red">RED</span><span class="wheel-label label-blue">BLUE</span><span class="wheel-label label-green">GREEN</span><div class="wheel-hub">✦</div></div>
+          <div class="wheel" id="wheel"><span class="wheel-label label-red">RED</span><span class="wheel-label label-blue">BLUE</span><span class="wheel-label label-green">GREEN</span><span class="wheel-label label-yellow">YELLOW</span><div class="wheel-hub">✦</div></div>
         </div>
         <p class="muted small" id="wheelHint">The wheel knows your team. Let's see!</p>
         <button class="button primary" id="spinBtn">SPIN THE WHEEL! 🎡</button>
@@ -69,17 +66,18 @@
 
     <section id="dashboard" class="view">
       <div class="dashboard-head"><div><div class="step-label">THE SECRET ORGANISER VIEW</div><h2>The New Year<br><em>team reveal!</em> 🎉</h2><p class="muted">All the colours, all the people, one happy family.</p></div><button class="button ghost" id="logoutBtn">Log out</button></div>
-      <div class="stats"><div><strong id="assignedStat">0/12</strong><span>Assigned</span></div><div><strong id="remainingStat">12</strong><span>Still to go</span></div><div><strong id="statusStat">In progress</strong><span>Game status</span></div></div>
+      <div class="stats"><div><strong id="assignedStat">0/11</strong><span>Assigned</span></div><div><strong id="remainingStat">11</strong><span>Still to go</span></div><div><strong id="statusStat">In progress</strong><span>Game status</span></div></div>
       <div class="team-grid">
-        <article class="team-card team-red"><div class="team-title"><span>🔴</span><div><h3>RED TEAM</h3><small id="redCount">0/4 members</small></div></div><ul id="redList"></ul></article>
-        <article class="team-card team-blue"><div class="team-title"><span>🔵</span><div><h3>BLUE TEAM</h3><small id="blueCount">0/4 members</small></div></div><ul id="blueList"></ul></article>
-        <article class="team-card team-green"><div class="team-title"><span>🟢</span><div><h3>GREEN TEAM</h3><small id="greenCount">0/4 members</small></div></div><ul id="greenList"></ul></article>
-        <article class="team-card team-yellow"><div class="team-title"><span>💛</span><div><h3>YELLOW TEAM · KIDS</h3><small id="yellowCount">3/3 members · already assigned</small></div></div><ul id="yellowList"><li>Aryan</li><li>Nani</li><li>Sharanya</li></ul></article>
+        <article class="team-card team-red"><div class="team-title"><span>🔴</span><div><h3>RED TEAM</h3><small id="redCount">0/3 members</small></div></div><ul id="redList"></ul></article>
+        <article class="team-card team-blue"><div class="team-title"><span>🔵</span><div><h3>BLUE TEAM</h3><small id="blueCount">0/3 members</small></div></div><ul id="blueList"></ul></article>
+        <article class="team-card team-green"><div class="team-title"><span>🟢</span><div><h3>GREEN TEAM</h3><small id="greenCount">0/3 members</small></div></div><ul id="greenList"></ul></article>
+        <article class="team-card team-yellow"><div class="team-title"><span>💛</span><div><h3>YELLOW TEAM</h3><small id="yellowCount">3 members</small></div></div><ul id="yellowList"><li>Aryan</li><li>Nani</li><li>Sharanya</li></ul></article>
       </div>
       <div class="admin-actions"><p id="updatedAt" class="muted small"></p><button class="button danger" id="resetBtn">↻ Reset all assignments</button></div>
-      <p class="tiny-note">Take your screenshot when all three teams are full. 📸</p>
+      <p class="tiny-note">Take your screenshot when all four teams are full. 📸</p>
     </section>
   </main>
   <footer>THE FAMILY EDIT <span>✦</span> NEW YEAR EDITION</footer>
   <script src="/app.js"></script>
-</body></html>
+</body>
+</html>

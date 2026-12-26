@@ -30,7 +30,7 @@ A small, mobile-friendly family game with a Node/Express backend and JSON-file p
 Do not commit `.env` or the `data/` folder. Both are ignored by Git.
 
 ## How allocation works
-At the start and after every reset, the server creates four slots for each colour. Lahari and Santosh are first placed together into a randomly chosen RED or BLUE team. The remaining ten names are shuffled with Node's cryptographic random generator and assigned to the remaining slots. This guarantees four members per colour, keeps Lahari out of GREEN, and keeps Lahari and Santosh together. Aryan, Nani and Sharanya are a separate fixed YELLOW kids team; they do not spin and are shown only in the admin team dashboard plus a public reminder. The assignment is revealed only when that person spins.
+At the start and after every reset, the server randomly distributes the 11 adult names across four teams: three RED, three BLUE, three GREEN and two YELLOW. There are no name-specific pairing or colour restrictions. The wheel includes RED, BLUE, GREEN and YELLOW. Aryan, Nani and Sharanya are already assigned to YELLOW, and two adults are randomly assigned to join them; the adult yellow assignments are revealed through the same wheel as the other colours. The assignment is revealed only when that person spins.
 
 The server writes the assignment state to `data/state.json` using an atomic temporary-file rename. A restart on the same persistent disk restores the state.
 
@@ -55,8 +55,8 @@ The admin password is not stored in frontend files. Use Render environment varia
 - Do not share your admin password with participants.
 
 ## Test checklist
-- 12 names appear in alphabetical order.
-- 4 hidden slots per colour; Lahari is RED or BLUE.
+- 11 adult names appear in alphabetical order.
+- 4 RED slots, 4 BLUE slots and 3 GREEN slots; assignments are random with no name-specific restrictions.
 - A successful spin is saved before its result is returned.
 - Repeat spins return the original result and cannot change it.
 - Admin routes require an authenticated session.
